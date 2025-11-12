@@ -6,18 +6,27 @@
 }
 
 :root{
-    --texto-color: black;
-    --fondo-color: #9c6cfd;
-    --fondo-color-caja: white;
-    --fondo-color-elementos: #f7d1ff;
+    --color-de-fondo-caja: white;
+    --color-principal: rgb(26, 26, 26);
+    --color-de-fondo: rgb(156, 108, 253);
+    --color-transparente: rgba(156, 108, 253, 0.35);
+    --color-boton: rgb(91, 12, 255);
+    --color-boton-hover-eliminar: rgba(255, 0, 43, 0.7);
+    --color-sombra: rgba(0, 0, 0, 0.25);
 
+    --transparente: transparent;
 
+    --tipografia-normal: cursive;
+    --tipografia-importante: sans-serif;
 }
 
 
+
 body{
-    background-color: var(--fondo-color);
+    background-color: var(--color-de-fondo);
     width: 100%;
+    display: grid;
+    font-family: var(--tipografia-normal);
 }
 
 main{
@@ -29,34 +38,207 @@ main{
 
 }
 
+h1{
+    font-family: var(--tipografia-importante);
+    margin-left: calc(2% + 4px);
+    margin-top: 20px;
+}
 
 section{
-    background-color: var(--fondo-color-caja);
-    border: 2px solid var(--texto-color);
+    background-color: var(--color-de-fondo-caja);
+    border: 2px solid var(--color-principal);
     width: 33%;
     border-radius: 10px;
     padding: 10px;
+    box-sizing: border-box;
+
 }
 
-section > *{
-    margin: 4px;
+section:first-of-type .contenedor_tarjetas{
+    max-height: 70%;
+
 }
+
+
+.contenedor_tarjetas{
+    display: block;
+    overflow: auto; /* Permitir barra de scroll*/
+    max-height: 85%;
+    margin-top: 4px;
+
+}
+
+
+
+#contenedor_botones{
+    height: 5%;
+    width: calc(100% - 8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 4px;
+    margin-right: 4px;
+}
+
 
 h2{
+    font-family: var(--tipografia-importante);
     text-align: center;
-    background-color: var(--fondo-color-elementos);
-    border: 2px solid var(--texto-color);
+    background-color: var(--color-transparente);
+    border: 2px solid var(--color-principal);
     border-radius: 6px;
+    box-shadow:  2px 2px 2px var(--color-sombra);
+
+    margin-top: 4px;
+    margin-left: 4px;
+    margin-right: 4px;
 }
 
-article{
-    border: 2px solid var(--texto-color);
+button{
+    font-family: var(--tipografia-importante);
+}
+
+
+
+.tarjeta{
+    border: 2px solid var(--color-principal);
     border-radius: 6px;
     word-wrap: break-word;
+
+    box-shadow:  2px 2px 2px var(--color-sombra);
     
+    margin-left: 4px;
+    margin-right: 4px;
+    margin-bottom: 8px;
+    margin-top: 8px;
+    padding-left: 22px;
+    padding-right: 25px;
+    font-size: 14px;
+
+    position: relative;
+    min-height: 80px;
+    transition: 0.2s ease-in-out;
 }
 
-article :hover{
-    
-    background-color: var(--fondo-color-elementos);
+.tarjeta:hover{
+    background-color: var(--color-transparente);
+    position: relative;
+}
+
+.boton_eliminar{
+    width: 18px;
+    height: 18px;
+    position: absolute;
+
+    background-color: var(--transparente);
+    background-image: url("imgs/cruz_negra.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+
+    opacity: 0;
+    right: 4px;
+    top: 4px;
+    border-color: var(--transparente);
+    border-radius: 4px;
+    transition: 0.2s ease-in-out;
+}
+
+.tarjeta:hover .boton_eliminar{
+    opacity: 1;
+}
+.boton_eliminar:hover{
+    background-color: var(--color-boton-hover-eliminar);
+}
+
+p{
+    /* Si se pone mucho texto junto, rompe el div alargandolo mas de la cuenta, 
+       esto obliga a hacer un salto de linea para que no ocurra */
+    word-break: break-all; 
+}
+
+
+
+
+input{
+    height: 80px;
+    width: calc(100% - 8px);                 /* los 8px del padding del contenedor*/
+    border: 2px solid var(--color-principal);
+    border-radius: 6px;
+
+    margin: 4px;
+    box-shadow:  2px 2px 2px rgba(0, 0, 0, 0.25);
+}
+#boton_crear{
+    width: 35%;
+    height: 28px;
+    border-radius: 4px;
+    border: 2px solid var(--color-principal);
+
+    background-color: var(--color-boton);
+    color: var(--color-de-fondo-caja);
+    transition: 0.1s ease-in-out;
+    box-shadow:  2px 2px 2px var(--color-sombra);
+    transition: 0.1s ease-in-out
+}
+#boton_crear:hover{
+    background-color: var(--color-de-fondo);
+}
+#boton_crear:active{
+    background-color: var(--color-principal);
+}
+
+#boton_descartar{
+    width: 20px;
+    height: 20px;
+  
+    background-color: var(--transparente);
+    background-image: url("imgs/cruz_negra.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+
+
+    border-color: var(--transparente);
+    border-radius: 4px;
+    transition: 0.2s ease-in-out;
+}
+
+#boton_descartar:hover{
+    background-color: var(--color-boton-hover-eliminar);
+    box-shadow:  2px 2px 2px var(--color-sombra);
+}
+
+
+
+.boton_anhadir_tarjeta{
+    font-size: 14px;
+    margin: 4px;
+    background-color: var(--transparente);
+    border-color: var(--transparente);
+    border-radius: 4px;
+    transition: 0.3s ease-in-out;
+}
+
+.boton_anhadir_tarjeta:hover{
+    background-color: var(--color-transparente);
+    box-shadow:  2px 2px 2px var(--color-sombra);
+    border: 2px solid var(--color-principal);
+}
+
+
+
+@media (max-width: 420px) {
+
+    main{
+        display: grid;
+        padding: 2%;
+        gap: 10px;
+        justify-items: center;
+    }
+    section{
+        width: 100%;
+    }
+    section:first-of-type .contenedor_tarjetas {
+        max-height: 82%;
+    }
+
 }
